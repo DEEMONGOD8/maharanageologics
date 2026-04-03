@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Maharana Geological Consulting</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+background:black;
+overflow-x:hidden;
+}
+
+header{
+text-align:center;
+padding:40px;
+background:rgba(0,0,0,0.6);
+}
+
+h1{
+font-size:32px;
+color:#00ffcc;
+}
+
+p{
+font-size:18px;
+}
+
+.section{
+padding:40px;
+text-align:center;
+background:rgba(0,0,0,0.5);
+margin:20px;
+border-radius:10px;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Maharana Geological Consulting</h1>
+
+<p>Geology | Mining | GIS | 3D Modeling</p>
+
+</header>
+
+<div class="section">
+
+<h2>About</h2>
+
+<p>
+Professional geological consulting services including
+exploration, mining planning, GIS, drone survey,
+and 3D geological modeling.
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>Services</h2>
+
+<p>
+
+Mineral Exploration  
+<br>
+Geological Mapping  
+<br>
+Mining Plan  
+<br>
+GIS & Remote Sensing  
+<br>
+Drone Survey  
+<br>
+3D Geological Modeling  
+
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>Contact</h2>
+
+<p>
+
+Akash Maharana  
+<br>
+Geologist  
+<br>
+Email: yourmail@gmail.com  
+
+</p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+alpha:true,
+antialias:true
+});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const geometry = new THREE.SphereGeometry(5,32,32);
+
+const textureLoader = new THREE.TextureLoader();
+
+const earthTexture = textureLoader.load(
+"https://threejs.org/examples/textures/earth_atmos_2048.jpg"
+);
+
+const material = new THREE.MeshStandardMaterial({
+map:earthTexture
+});
+
+const earth = new THREE.Mesh(geometry,material);
+
+scene.add(earth);
+
+const light = new THREE.PointLight(0xffffff,1);
+
+light.position.set(10,10,10);
+
+scene.add(light);
+
+camera.position.z = 10;
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+earth.rotation.y += 0.002;
+
+renderer.render(scene,camera);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
